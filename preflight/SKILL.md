@@ -37,6 +37,7 @@ Two rules that override everything below:
 - Invoke `frontend-verify` over `/`, the pricing page, and every route the design pass touched.
 - Build gates from `package.json`: install, lint, typecheck, test, build — read the output.
 - Live check: fetch the production URL. HTTPS, real title, OG meta, favicon.
+- Sharecard, as the crawler sees it: `curl -sI -A "Twitterbot/1.0" <og:image url>` returns 200 image/png at 1200x630; `twitter:card` is `summary_large_image` and `twitter:image` names the image; robots.txt has no prefix that swallows the image (`Disallow: /og` blocks `/og.png`); the image URL carries `?v=N` bumped since the last render. Then paste the URL into a real X or Slack composer and look at the card. Any miss is a FAIL on the `verify` line, and a code fix.
 - SEO floor: `/sitemap.xml`, `/robots.txt` (with a Sitemap line, disallowing dashboard/api/thanks), `/llms.txt` all return 200 with real content; every indexable page has its own title + meta description; noindex pages carry `robots: { index: false }`. Missing any of these is a FAIL on the `verify` line, and a code fix, not an infra one.
 - Search registration: Google Search Console property verified with the sitemap submitted and the home URL inspected, Bing Webmaster Tools imported from Search Console, the host's analytics enabled with its tag live on every page. Do it in this pass through the browser tools, following `references/search-registration.md`; only the Bing sign-in is handed to Wes. Reported on its own `search` line below.
 
