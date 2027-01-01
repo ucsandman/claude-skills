@@ -1,10 +1,9 @@
 # claude-skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Skills](https://img.shields.io/badge/skills-36-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Claude%20Code-orange)
 
-A working set of 36 [Claude Code](https://claude.com/claude-code) skills, used daily
+A working set of [Claude Code](https://claude.com/claude-code) skills, used daily
 on real projects. Code review, shipping, marketing assets, device control, and agent
 orchestration.
 
@@ -49,6 +48,9 @@ Start a new Claude Code session and the skills are live. Run `/blindspot` to che
 
 To scope a skill to one project instead of your whole machine, put it in
 `.claude/skills/` inside that repo.
+
+The table below is a selection. Look for a `SKILL.md` file inside each top-level skill folder.
+The [frontend-verify repository](https://github.com/ucsandman/frontend-verify) has the browser checker's source and tests.
 
 ## The skills
 
