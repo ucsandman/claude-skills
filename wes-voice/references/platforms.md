@@ -2,20 +2,33 @@
 
 Read this after samples.md and stories.md whenever the piece is a public post. Voice comes from the samples. Shape comes from here. Each section carries its research date and sources so it can be checked. When the target platform's section is older than 60 days, or the platform has no section, refresh first with the query at the bottom and update this file in the same turn.
 
-## X (researched 2026-09-06)
+## X (researched 2027-01-01, from X's own source)
 
-Sources: X open-sourced the Phoenix ranker with its weights on 2026-08-13 (Business Insider 2026-08-14; Postory 2026-09-05 code walkthrough; Joe Youngblood 2026-08-15; TechCrunch 2026-08-13). Links: Nikita Bier and Elon Musk on X, 2026-07-28 (covered by AdTechRadar 2026-07-28, Free Press Journal 2026-07-29); Musk 2025-10 via Social Media Today 2025-10-19.
+Source: github.com/xai-org/x-algorithm, commit 303c941 (2026-12-24). Read there: README.md (Notable Updates, Scoring and Ranking), home-mixer/params/param.rs and vm-ranker/params.rs (the weights match in both). X says these defaults track its main production values and that it runs experiments on top, so treat them as a snapshot, never as a promise of reach.
 
-What the ranker does. One Grok-architecture transformer predicts about 15 actions per post and sums weight times probability. Published weights, relative to a predicted like at 0.5: copy-link share about 40 likes, reply, quote and DM share about 10 each, follow-from-feed about 16, repost about 4. Negatives are far larger: predicted report about 468 likes the wrong way, mute 118, "not interested" 86, block 62. Grok reads the post text and the video by meaning, not just engagement. Reply quality is scored 0 to 3 and replies the author answers rank higher. Video earns its quality-view weight only above a minimum duration. Links: there is no hard-coded link penalty in the open code, and X's head of product Nikita Bier said publicly on 2026-07-28 (replying to Zuckerberg, Musk confirming) that links "no longer need to go in replies", the penalty ended more than a year earlier. Musk's stated rule, 2025-10: a bare link with almost no description gets weak distribution, a link with a real description and an image or video gets distribution. The old drop in reach came from the in-app browser covering the post, which X changed in mid-2025. Trade blogs in Aug 2026 still repeat "links penalized"; that is 2023 lore, not the current code or the product head's statement. So: a link in the body is fine when the post carries native media and a full description. A link with one line of text is still a bad post.
+What changed since September:
+- 2026-10-08: the ranking model got better at predicting how long someone will spend on a post.
+- 2026-10-13: retrieval is now also trained to surface posts people read all the way through.
+- Between 2026-11-25 and 2026-12-24: quote went from 5 to 7, "not interested" from -53.07 to -61.8.
+
+What the ranker does. It predicts how likely this viewer is to take each action, multiplies each prediction by a weight and sums them. Weights: copy-link share 20, quote 7, reply 5 (plus 15 on an original post when the two accounts follow each other), DM share 5, follow 4, share 2.118, repost 1, like 0.708, link open 0.2. Time spent after clicking in carries 0.385 and dwell time 0.0075, both on continuous values. Negatives: report -234, not interested -61.8, mute -58.8, block -31.2. Posts from accounts the viewer doesn't follow are multiplied by 0.75.
+
+Read the weights correctly. They scale a predicted probability, not a count. X's README names "1 report cancels out 468 likes" as the common mistake, and earlier versions of this file made it. Never write that one action is "worth" N of another.
+
+Also in the code: a new-author boost for low-impression authors, with a 50,000 follower cap and a 2 hour post-age limit. There is no link penalty and no hashtag term among the weights. The video quality view weight is 0. There is a 25.0 weight on a predicted "posted a video" action that the README doesn't explain, so don't build advice on it.
+
+Older and not re-checked against the code: Nikita Bier said on 2026-07-28 that links no longer need to go in replies, and Musk said in 2025-10 that a bare link with almost no description gets weak distribution (AdTechRadar 2026-07-28, Social Media Today 2025-10-19).
 
 How a draft changes:
-- Write it to be sent to one specific person. The copy-link share is the single most valuable action, so the post has to be worth forwarding to "the guy who runs a shop out of his truck", not worth liking.
-- The text describes exactly what the attached clip shows. Grok compares them.
-- End on a real question the target reader can answer from their own life. Replies are 20x a like and Wes answering them multiplies it again. Answer every reply inside the first hour with a full sentence, never "thanks".
-- The link can stay in the body. Put the build detail (stack, counts, how it works) in a first reply posted right after, which is also the reply the author has already engaged with.
-- Nothing that could read as ragebait, hype or a category the reader would mark "not interested". One predicted "not interested" erases 170 likes.
-- Native video or image always, never a link to a video. A clip under the duration threshold earns no video weight, so use the full social cut, not a 5 second loop.
-- No hashtags. Post-Phoenix the ranker categorizes by reading the post text semantically; hashtags add zero reach and independent breakdowns rate them neutral-to-negative, with hashtag-heavy posts pattern-matching spam accounts (Postory 2026-09-01, Teract 2026-07, X-Autopilot 2026-09-02, refreshed 2026-09-10). Their only use is on-platform search, which Wes's audience doesn't arrive by. Write the topic words into the sentence instead.
+- Make it worth reading to the end. Short, one story, no filler lines. Signal: the October time-spent and read-through changes.
+- Write it so one specific person would send it to another. Signal: the copy-link and DM share weights.
+- End on a real question only when Wes wants the answer. Signal: the reply and quote weights. A question bolted on to collect replies is engagement bait and comes out.
+- The text says exactly what the attached image or clip shows.
+- The link can stay in the body next to a real description. Build detail can go in a first reply.
+- Nothing that reads as hype or ragebait. Signal: the negative weights.
+- Attach the real thing, image or clip, because it's the evidence. Don't claim video ranks higher.
+- No hashtags. Nothing in the weights rewards them.
+- Post when Wes can answer replies for the first 2 hours. Signal: the new-author boost's age limit.
 
 ## LinkedIn (researched 2026-09-06)
 
@@ -36,6 +49,8 @@ How a draft changes:
 
 Sources: GrowReddit 2026-07-04, RedditMaster r/SideProject rules page, GoGlobal 2026-05-14. Direct rules fetch is blocked to bots; re-check the sidebar in a browser before posting somewhere new.
 
+Refresh 2026-11-26: MediaFast r/SideProject page (2026-09-21, 848K members, 3 rules, could not re-verify live either) and ThreadCite (rules reviewed 2026-06) agree with the above: posting your project is the point of the sub, buyer intent is low, the posts that work pair a crisp demo screenshot or GIF with the one problem it solves and a specific ask. Still removed: "check this out", affiliate or resold products, reposts, upvote asks. The 10% own-content guideline is how mods read the poster's profile.
+
 What gets through. Commercial projects are fine when the post is the story and the building process, not the pitch. Removed: "check this out" posts, resold or affiliate products, reposts, upvote asks. Reciprocity is the contract there, comment on other people's projects the same day. Account age, karma and cross-sub activity gates exist on most builder subs; a pre-post modmail asking where the product fits often gets whitelisted.
 
 How a draft changes:
@@ -43,6 +58,18 @@ How a draft changes:
 - Body walks the decisions and what broke, with the product as the supporting detail. One link line at the end.
 - Ask for what's missing, not for upvotes or signups.
 - Wes comments on three other projects before posting and answers every comment.
+
+### Replying in someone else's help thread (researched 2026-11-25)
+
+Sources: Redship "Reddit self-promotion rules in 2026" (page dated 2026-07-02); MorphLLM "Claude Code on Reddit" 2026-03-12 (r/ClaudeCode is the largest Claude Code sub, 4,200+ weekly contributors). The r/ClaudeCode sidebar could not be read on 2026-11-25 (Reddit returned 403 to scripts and the browser extension was not connected), so Wes reads the rules box on the page before posting there.
+
+What gets through. Mods open the commenter's profile before deciding on a removal, and a history that is mostly product mentions gets the comment pulled. Reddit's own guideline is about 10% of activity on your own stuff; some subs run closer to 99/1. The same product named in several subs on one day, with no history in them, trips the spam model.
+
+How a draft changes:
+- Answer the question first with something usable without the tool. Signal: comments that read as advice get upvoted, comments that read as a pitch get removed.
+- Say "I built it" in the sentence that names the tool. Signal: disclosed affiliation raises trust, undisclosed gets reported.
+- No link in the comment. The command or the name is enough; a link goes in a reply only when someone asks. Signal: link plus pitch is the pattern mods and the spam filter key on.
+- One reply in one thread, never the same text across threads or subs. Signal: the cross-sub pattern is the fastest ban.
 
 ## Reaching a non-technical buyer (trades, local service, "normies"; researched 2026-09-06)
 
@@ -72,8 +99,9 @@ How a draft changes:
 
 ## Refresh procedure
 
-Run these through web_search, read two current sources per platform, then rewrite that platform's section with today's date:
-- "X algorithm ranking signals what works <month year>"
+X comes from its own repo, not from blogs: read the README's Notable Updates and `home-mixer/params/param.rs` at the latest commit (`gh api repos/xai-org/x-algorithm/contents/home-mixer/params/param.rs -H "Accept: application/vnd.github.raw"`) and record the commit.
+
+For the rest, run these through web_search, read two current sources per platform, then rewrite that platform's section with today's date. Write what the source says, never a guarantee:
 - "LinkedIn algorithm <month year> what's working dwell time comments"
 - "r/<sub> rules self promotion <year>" plus the sub's sidebar in a browser
 - "Show HN what works <year>" for HN

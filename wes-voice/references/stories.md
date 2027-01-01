@@ -31,6 +31,12 @@ Add to this file when a new incident lands in memory. Refresh sources: `~/.claud
 - **Every MCP server was paying twice.** Schemas in context every turn, results landing whole. That's why declick exists. Source: Wes's post, 2026-09-04.
 - **Mirrored iPhone on Windows, built because he wanted it.** 2026-08-14, SideTap. Source: Wes's post.
 
+- **SideTap's photo picker, and the two ways it broke first.** 2027-01-01. Wes was copying photos and video off his iPhone to a USB drive from his Windows PC. First a video he picked looked like it never copied: it had landed in a `103APPLE` subfolder. Then a whole-roll copy to the drive froze on file 1 of 2,086 and he stopped it. That day picked files started landing right in the chosen folder, and choosing a bare drive started saving into an "iPhone photos" folder, which got past the freeze. Why the drive froze was never established, so don't say the cause was found. Source: SideTap commit a222583 and its docs/ERRORS.md, 2027-01-01.
+  - The counts. 1,910 items totaling 30.5 GB were selected on screen. The same roll is 2,086 files, because a Live Photo is one item and two files. Neither number is a count of copied files.
+  - What was verified: 25 of 25 files copied to a folder on that drive, and 3 of 3 to the PC on a later run with the newer iPhone library, sizes matching. Listing the roll took 3.9 seconds for 1,910 items and 5.2 seconds for 1,912 on a later run. Previews are small JPEGs iOS already keeps on the phone, so nothing gets converted.
+  - What was not: the full 30 GB copy. Don't say or imply it finished until someone checks it. SideTap copies and never deletes, so don't say "moved" or "freed up space" either.
+  - Only the blurred screenshot is public. The original shows private photos and stays private.
+
 ## How to use one
 
 Pick the story the post is actually about. Open with the event or the number, in Wes's words. One story per post. The tool gets named in the sentence where it did something, not before.
